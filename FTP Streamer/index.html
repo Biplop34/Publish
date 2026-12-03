@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FTP Streamer — Ultimate BDIX Cinema Hub for Android & Windows</title>
+  <link rel="icon" href="icon-512.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    * { font-family: 'Plus Jakarta Sans', sans-serif; box-sizing: border-box; }
+    html, body {
+      background-color: #06070a;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+    .glass-nav {
+      background: rgba(8, 9, 14, 0.82);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card {
+      background: linear-gradient(145deg, rgba(20, 23, 36, 0.85), rgba(11, 13, 21, 0.92));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.75);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(239, 68, 68, 0.45);
+      box-shadow: 0 25px 55px -15px rgba(229, 9, 20, 0.22);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #e50914, #dc2626);
+      box-shadow: 0 10px 30px -6px rgba(229, 9, 20, 0.55);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #f41b26, #ef4444);
+      box-shadow: 0 14px 36px -6px rgba(239, 68, 68, 0.7);
+    }
+    .text-gradient {
+      background: linear-gradient(135deg, #ffffff 30%, #f87171 75%, #e50914 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-red-600 selection:text-white">
+
+  <!-- Ambient Cinema Glows (Fixed, No Color Banding) -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[480px] rounded-full bg-red-600/15 blur-[140px]"></div>
+    <div class="absolute top-1/3 -left-40 w-[420px] h-[420px] rounded-full bg-rose-700/10 blur-[130px]"></div>
+    <div class="absolute bottom-0 right-0 w-[520px] h-[420px] rounded-full bg-indigo-600/10 blur-[140px]"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 glass-nav">
+    <div class="max-w-6xl mx-auto px-5 py-3.5 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3 group">
+        <img src="icon-512.png" alt="FTP Streamer" class="w-10 h-10 rounded-full shadow-lg shadow-red-600/30 transition-transform group-hover:scale-105" />
+        <div>
+          <span class="font-extrabold text-lg tracking-tight text-white block leading-none">FTP Streamer</span>
+          <span class="text-[10px] font-semibold uppercase tracking-widest text-red-400">BDIX Cinema Hub</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-300">
+        <a href="#preview" class="hover:text-white transition">Preview</a>
+        <a href="#catalog" class="hover:text-white transition">FTP Stats</a>
+        <a href="#features" class="hover:text-white transition">Features</a>
+        <a href="#quickstart" class="hover:text-white transition">How It Works</a>
+        <a href="#faq" class="hover:text-white transition">FAQ</a>
+      </nav>
+
+      <a href="#download" class="px-4 py-2.5 rounded-xl btn-primary text-xs sm:text-sm font-bold text-white transition flex items-center gap-2">
+        <i class="fa-solid fa-download"></i> Download App
+      </a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- Hero Section -->
+    <section class="max-w-6xl mx-auto px-5 pt-16 pb-12 text-center">
+      <div class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-red-600/25 via-rose-600/20 to-red-600/25 border border-red-500/50 text-sm sm:text-base font-bold tracking-wide text-white shadow-[0_0_28px_rgba(229,9,20,0.35)] mb-7">
+        <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse shadow-[0_0_10px_rgba(239,68,68,0.9)]"></span>
+        <span>Circle FTP + DhakaFlix <span class="text-red-400 mx-1">•</span> Ad-Free <span class="text-red-400 mx-1">•</span> Android &amp; Windows PC</span>
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.08] max-w-4xl mx-auto text-gradient">
+        Stream Every BDIX Movie & Series Like a Cinema.
+      </h1>
+
+      <p class="mt-6 text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        No messy directory links, no ads, and no broken MKV/AC3 audio. FTP Streamer turns Circle FTP and DhakaFlix into a Netflix-grade streaming app for both your Android phone and Windows PC.
+      </p>
+
+      <!-- Stats Strip -->
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-xs sm:text-sm font-semibold text-slate-300">
+        <span class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-red-500"></i> 681,027+ Total Files</span>
+        <span class="flex items-center gap-2"><i class="fa-solid fa-bolt text-red-500"></i> Full ISP BDIX Speed</span>
+        <span class="flex items-center gap-2"><i class="fa-solid fa-volume-high text-red-500"></i> Built-in AC3 / MKV / AVI Player</span>
+        <span class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-red-500"></i> 100% Free &amp; Clean</span>
+      </div>
+
+      <!-- Download CTA Cards -->
+      <div id="download" class="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
+        <!-- Android APK Card -->
+        <a id="androidDownloadBtn" href="#" target="_blank" rel="noopener noreferrer"
+           class="glass-card rounded-3xl p-6 text-left group relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-2xl bg-red-600/15 border border-red-500/25 text-red-400 flex items-center justify-center text-2xl">
+              <i class="fa-brands fa-android"></i>
+            </div>
+            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-slate-200">Android APK</span>
+          </div>
+          <h3 class="mt-5 text-xl font-extrabold text-white group-hover:text-red-400 transition">Download for Android</h3>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Jetpack Compose UI • ExoPlayer, Picture-in-Picture, Gesture Controls & Offline Downloads.</p>
+          <div class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-primary text-xs font-bold text-white">
+            <i class="fa-solid fa-download"></i> Direct Download APK
+          </div>
+        </a>
+
+        <!-- Windows PC Card -->
+        <a id="windowsDownloadBtn" href="#" target="_blank" rel="noopener noreferrer"
+           class="glass-card rounded-3xl p-6 text-left group relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-2xl bg-red-600/15 border border-red-500/25 text-red-400 flex items-center justify-center text-2xl">
+              <i class="fa-brands fa-windows"></i>
+            </div>
+            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-slate-200">Windows 10 / 11</span>
+          </div>
+          <h3 class="mt-5 text-xl font-extrabold text-white group-hover:text-red-400 transition">Download for Windows PC</h3>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Native Desktop App • Built-in FFmpeg MKV/AVI & Dolby AC3 Transcoder, Multi-Audio & Shortcuts.</p>
+          <div class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-primary text-xs font-bold text-white">
+            <i class="fa-solid fa-download"></i> Direct Download Setup (.exe)
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Interactive App Preview Showcase -->
+    <section id="preview" class="max-w-6xl mx-auto px-5 py-14">
+      <div class="glass-card rounded-3xl p-5 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">Built for Both Screens</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">Switch between Windows PC and Android views to see what’s inside.</p>
+          </div>
+          <div class="inline-flex p-1 rounded-2xl bg-black/50 border border-white/10 self-start">
+            <button type="button" onclick="switchPreview('windows')" id="tabWin"
+                    class="px-4 py-2 rounded-xl text-xs font-bold bg-red-600 text-white transition">
+              <i class="fa-brands fa-windows mr-1.5"></i> Windows PC
+            </button>
+            <button type="button" onclick="switchPreview('android')" id="tabAnd"
+                    class="px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition">
+              <i class="fa-brands fa-android mr-1.5"></i> Android App
+            </button>
+          </div>
+        </div>
+
+        <!-- Windows Preview Mockup -->
+        <div id="previewWindows" class="mt-6 rounded-2xl bg-[#07080d] border border-white/10 overflow-hidden shadow-2xl">
+          <div class="px-4 py-2.5 bg-[#0c0e18] border-b border-white/10 flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2">
+              <img src="icon-512.png" alt="FTP Streamer" class="w-5 h-5 rounded-full" />
+              <span class="font-bold text-white">FTP Streamer</span>
+            </div>
+            <div class="hidden sm:flex items-center gap-2 text-[11px] text-slate-300">
+              <span class="px-2.5 py-1 rounded-lg bg-red-600 text-white font-semibold">Home</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5">Movies</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5">TV Series</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5">Anime</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5">Bangla</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5">Index</span>
+            </div>
+            <div class="flex items-center gap-2 text-[11px]">
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-200"><i class="fa-solid fa-circle text-red-500 text-[8px] mr-1"></i>Both FTP</span>
+              <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-400"><i class="fa-solid fa-magnifying-glass mr-1"></i>Ctrl+K</span>
+            </div>
+          </div>
+          <div class="p-6 sm:p-8 bg-gradient-to-r from-red-950/40 via-[#090b12] to-[#07080d]">
+            <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded bg-red-600/20 text-red-400 border border-red-500/30">Rotating Spotlight</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-3">Instant BDIX Cinema Playback</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-xl">
+              Stream MKV, MP4, and AVI files with live AC3/DTS audio transcoding, multi-audio track switching, millisecond audio sync, and episode drawer.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-3 text-xs font-bold">
+              <span class="px-4 py-2 rounded-xl btn-primary text-white"><i class="fa-solid fa-play mr-1.5"></i> Watch Now</span>
+              <span class="px-4 py-2 rounded-xl bg-white/10 text-slate-200"><i class="fa-solid fa-headphones mr-1.5"></i> Multi-Audio</span>
+              <span class="px-4 py-2 rounded-xl bg-white/10 text-slate-200"><i class="fa-solid fa-keyboard mr-1.5"></i> Arrow Key Seek & Volume</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Android Preview Mockup -->
+        <div id="previewAndroid" class="hidden mt-6 rounded-2xl bg-[#07080d] border border-white/10 p-6 sm:p-8">
+          <div class="max-w-md mx-auto rounded-3xl bg-[#0c0e18] border border-white/15 p-5 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-white text-base">FTP Streamer</span>
+              <span class="px-3 py-1 rounded-full bg-red-600/20 border border-red-500/30 text-red-400 text-[11px] font-bold">DhakaFlix + Circle</span>
+            </div>
+            <div class="rounded-2xl p-4 bg-gradient-to-br from-red-950/50 to-[#111322] border border-white/10">
+              <div class="text-[10px] font-bold text-red-400 uppercase">ExoPlayer + PiP Ready</div>
+              <div class="text-lg font-extrabold text-white mt-1">Smooth Zero-Lag Browsing</div>
+              <div class="text-xs text-slate-300 mt-1">Swipe brightness & volume, lock screen, zoom-to-fill, and download in background.</div>
+            </div>
+            <div class="grid grid-cols-5 gap-2 pt-2 border-t border-white/10 text-center text-[10px] font-semibold text-slate-400">
+              <div class="text-red-400"><i class="fa-solid fa-house block text-sm mb-1"></i>Home</div>
+              <div><i class="fa-solid fa-border-all block text-sm mb-1"></i>Browse</div>
+              <div><i class="fa-solid fa-folder block text-sm mb-1"></i>Index</div>
+              <div><i class="fa-solid fa-magnifying-glass block text-sm mb-1"></i>Search</div>
+              <div><i class="fa-solid fa-download block text-sm mb-1"></i>Downloads</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deep-Scanned FTP Catalog & Storage Breakdown -->
+    <section id="catalog" class="max-w-6xl mx-auto px-5 py-14">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-red-400">Deep-Scanned Storage Catalog</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">681,027+ Files Across Both FTPs</h2>
+        <p class="text-slate-400 text-sm mt-2">Deep-scanned across 19 Circle FTP nodes (405,841 files / 54,124 titles) &amp; 5 DhakaFlix nodes (275,186 files).</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Circle FTP Breakdown -->
+        <div class="glass-card rounded-3xl p-6 sm:p-7 space-y-5">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-red-600/15 border border-red-500/30 text-red-400 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-hard-drive"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-extrabold text-white">Circle FTP</h3>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="text-2xl font-extrabold text-red-400">405,841</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">English Movies</span><span class="text-base font-extrabold text-white">13,608</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">TV Series</span><span class="text-base font-extrabold text-white">5,222</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Foreign Movies</span><span class="text-base font-extrabold text-white">4,265</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Hindi Dubbed</span><span class="text-base font-extrabold text-white">3,902</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Hindi Movies</span><span class="text-base font-extrabold text-white">2,934</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">South Indian</span><span class="text-base font-extrabold text-white">3,114</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Anime &amp; Anim.</span><span class="text-base font-extrabold text-white">4,086</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">PC &amp; Mobile Games</span><span class="text-base font-extrabold text-white">5,072</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Software &amp; Courses</span><span class="text-base font-extrabold text-white">4,516</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Hindi/Dubbed Serials</span><span class="text-base font-extrabold text-white">2,029</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">WWE Shows</span><span class="text-base font-extrabold text-white">1,907</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Documentary &amp; Books</span><span class="text-base font-extrabold text-white">911</span></div>
+          </div>
+        </div>
+
+        <!-- DhakaFlix Breakdown -->
+        <div class="glass-card rounded-3xl p-6 sm:p-7 space-y-5">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-red-600/15 border border-red-500/30 text-red-400 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-hard-drive"></i>
+              </div>
+              <div>
+                <h3 class="text-lg font-extrabold text-white">DhakaFlix FTP</h3>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="text-2xl font-extrabold text-red-400">275,186</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">TV &amp; Web Series</span><span class="text-base font-extrabold text-white">103,670</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Anime &amp; Anim.</span><span class="text-base font-extrabold text-white">79,727</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">English Movies</span><span class="text-base font-extrabold text-white">39,973</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">South Indian</span><span class="text-base font-extrabold text-white">9,240</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Hindi Movies</span><span class="text-base font-extrabold text-white">7,743</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Foreign Movies</span><span class="text-base font-extrabold text-white">7,110</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Kolkata Bangla</span><span class="text-base font-extrabold text-white">1,649</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Games (PC/Con/And)</span><span class="text-base font-extrabold text-white">10,147</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Software</span><span class="text-base font-extrabold text-white">2,812</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Documentary</span><span class="text-base font-extrabold text-white">6,686</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Tutorials</span><span class="text-base font-extrabold text-white">3,892</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">WWE / 3D / IMDb</span><span class="text-base font-extrabold text-white">2,537</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All Features Grid -->
+    <section id="features" class="max-w-6xl mx-auto px-5 py-14">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-red-400">Packed With Features</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Everything You Need in One App</h2>
+        <p class="text-slate-400 text-sm mt-2">Built specifically for Bangladeshi BDIX FTP networks with speed and simplicity in mind.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="glass-card rounded-2xl p-6 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-red-600/15 border border-red-500/25 text-red-400 flex items-center justify-center text-lg"><i class="fa-solid fa-server"></i></div>
+          <h3 class="font-bold text-base text-white">Dual FTP Auto-Detection</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Supports Circle FTP, DhakaFlix, and unified Both FTP mode—automatically detects which servers your ISP can reach.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-red-600/15 border border-red-500/25 text-red-400 flex items-center justify-center text-lg"><i class="fa-solid fa-magnifying-glass"></i></div>
+          <h3 class="font-bold text-base text-white">Live Smart Search</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Searches both local SQLite catalog and live Circle & DhakaFlix h5ai servers, grouping TV series episodes cleanly with auto posters.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-red-600/15 border border-red-500/25 text-red-400 flex items-center justify-center text-lg"><i class="fa-solid fa-folder-open"></i></div>
+          <h3 class="font-bold text-base text-white">Direct FTP Index Explorer</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Browse raw storage nodes directly like a file manager—open any folder, play any video, or download files with one click.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-red-600/15 border border-red-500/25 text-red-400 flex items-center justify-center text-lg"><i class="fa-solid fa-headphones"></i></div>
+          <h3 class="font-bold text-base text-white">MKV / AVI & AC3 Audio Fix</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Built-in FFmpeg live remux/transcoding on Windows and ExoPlayer on Android so Dolby AC3, DTS, MKV, and AVI play with full sound.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-red-600/15 border border-red-500/25 text-red-400 flex items-center justify-center text-lg"><i class="fa-solid fa-sliders"></i></div>
+          <h3 class="font-bold text-base text-white">Multi-Audio & Delay Sync</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Switch between Hindi, English, or Dual Audio tracks and fine-tune audio delay, playback speed (0.5x–2x), and aspect ratio.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-red-600/15 border border-red-500/25 text-red-400 flex items-center justify-center text-lg"><i class="fa-solid fa-film"></i></div>
+          <h3 class="font-bold text-base text-white">Smart Filters & Bangla Tab</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Filter by Hindi, English, South Indian, Bangla (auto-shown when available), TV Series, Anime, Dual Dubbed, Action & Comedy with infinite scroll.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-red-600/15 border border-red-500/25 text-red-400 flex items-center justify-center text-lg"><i class="fa-solid fa-clock-rotate-left"></i></div>
+          <h3 class="font-bold text-base text-white">Continue Watching & Watch Later</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Automatically saves your exact playback position and episode so you can resume anytime or bookmark titles for later.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-red-600/15 border border-red-500/25 text-red-400 flex items-center justify-center text-lg"><i class="fa-solid fa-circle-down"></i></div>
+          <h3 class="font-bold text-base text-white">Offline Downloads Manager</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Download movies or episodes directly to your device and watch offline without needing an internet connection.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6 space-y-3">
+          <div class="w-11 h-11 rounded-2xl bg-red-600/15 border border-red-500/25 text-red-400 flex items-center justify-center text-lg"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <h3 class="font-bold text-base text-white">Auto IMDb Posters & Clean Catalog</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Automatically fetches missing movie posters and hides non-video tutorials from feeds while keeping them searchable.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="quickstart" class="max-w-6xl mx-auto px-5 py-14">
+      <div class="glass-card rounded-3xl p-7 sm:p-10">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-red-400">Quick Start</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">Up & Streaming in 30 Seconds</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
+            <span class="w-8 h-8 rounded-xl btn-primary text-white text-xs font-extrabold flex items-center justify-center">1</span>
+            <h3 class="mt-4 font-bold text-white">Download & Install</h3>
+            <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">Grab the Android APK for your phone or the Windows Setup (.exe) for your PC from the buttons above.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
+            <span class="w-8 h-8 rounded-xl btn-primary text-white text-xs font-extrabold flex items-center justify-center">2</span>
+            <h3 class="mt-4 font-bold text-white">Auto FTP Detection</h3>
+            <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">Connect to your ISP Wi-Fi. FTP Streamer automatically checks Circle FTP & DhakaFlix access on first launch.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
+            <span class="w-8 h-8 rounded-xl btn-primary text-white text-xs font-extrabold flex items-center justify-center">3</span>
+            <h3 class="mt-4 font-bold text-white">Stream or Download</h3>
+            <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">Search any movie or series, switch audio tracks, or download directly at full BDIX local network speed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="max-w-4xl mx-auto px-5 py-14">
+      <div class="text-center mb-10">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Frequently Asked Questions</h2>
+      </div>
+      <div class="space-y-3">
+        <details class="glass-card rounded-2xl p-5 group" open>
+          <summary class="font-bold text-sm sm:text-base text-white cursor-pointer flex items-center justify-between list-none">
+            Do I need VLC or MX Player installed?
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
+          </summary>
+          <p class="mt-3 text-xs sm:text-sm text-slate-400 leading-relaxed">
+            No. Both the Windows PC app (via built-in FFmpeg live transcoding) and the Android app (via ExoPlayer) play MKV, MP4, AVI, and AC3/DTS audio directly inside the app. External player options are still included if you ever want them.
+          </p>
+        </details>
+
+        <details class="glass-card rounded-2xl p-5 group">
+          <summary class="font-bold text-sm sm:text-base text-white cursor-pointer flex items-center justify-between list-none">
+            What if my ISP only supports Circle FTP or only DhakaFlix?
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
+          </summary>
+          <p class="mt-3 text-xs sm:text-sm text-slate-400 leading-relaxed">
+            FTP Streamer automatically detects which FTP server is reachable on your network and selects it for you, or merges both seamlessly when you have access to both.
+          </p>
+        </details>
+
+        <details class="glass-card rounded-2xl p-5 group">
+          <summary class="font-bold text-sm sm:text-base text-white cursor-pointer flex items-center justify-between list-none">
+            Does it show ads or require any account?
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
+          </summary>
+          <p class="mt-3 text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Zero ads, zero login, and zero subscriptions. Install and start streaming immediately.
+          </p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-white/10 py-8 text-center text-xs text-slate-500">
+    <p class="font-semibold text-slate-400">FTP Streamer • BDIX Cinema Hub</p>
+    <p class="mt-1">Available for Android & Windows PC</p>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // PASTE YOUR DIRECT DOWNLOAD LINKS HERE (Replace the two URLs below)
+    // =========================================================================
+    const ANDROID_DOWNLOAD_URL = "PASTE_ANDROID_APK_DIRECT_LINK_HERE";
+    const WINDOWS_DOWNLOAD_URL = "PASTE_WINDOWS_EXE_DIRECT_LINK_HERE";
+
+    const androidBtn = document.getElementById("androidDownloadBtn");
+    const windowsBtn = document.getElementById("windowsDownloadBtn");
+    if (androidBtn) androidBtn.href = ANDROID_DOWNLOAD_URL;
+    if (windowsBtn) windowsBtn.href = WINDOWS_DOWNLOAD_URL;
+
+    function switchPreview(platform) {
+      const winBox = document.getElementById("previewWindows");
+      const andBox = document.getElementById("previewAndroid");
+      const tabWin = document.getElementById("tabWin");
+      const tabAnd = document.getElementById("tabAnd");
+      if (!winBox || !andBox || !tabWin || !tabAnd) return;
+
+      if (platform === "android") {
+        winBox.classList.add("hidden");
+        andBox.classList.remove("hidden");
+        tabAnd.className = "px-4 py-2 rounded-xl text-xs font-bold bg-red-600 text-white transition";
+        tabWin.className = "px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition";
+      } else {
+        andBox.classList.add("hidden");
+        winBox.classList.remove("hidden");
+        tabWin.className = "px-4 py-2 rounded-xl text-xs font-bold bg-red-600 text-white transition";
+        tabAnd.className = "px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition";
+      }
+    }
+  </script>
+</body>
+</html>
