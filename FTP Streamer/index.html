@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FTP Streamer — Ultimate BDIX Cinema Hub for Android & Windows</title>
+  <title>FTP Streamer — Ultimate BDIX Cinema Hub for Android, Windows &amp; Samsung TV</title>
   <link rel="icon" href="icon-512.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
@@ -74,6 +74,7 @@
         <a href="#catalog" class="hover:text-white transition">FTP Stats</a>
         <a href="#features" class="hover:text-white transition">Features</a>
         <a href="#quickstart" class="hover:text-white transition">How It Works</a>
+        <a href="#tizen-install" class="hover:text-white transition">TV Install</a>
         <a href="#faq" class="hover:text-white transition">FAQ</a>
       </nav>
 
@@ -89,7 +90,7 @@
     <section class="max-w-6xl mx-auto px-5 pt-16 pb-12 text-center">
       <div class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-red-600/25 via-rose-600/20 to-red-600/25 border border-red-500/50 text-sm sm:text-base font-bold tracking-wide text-white shadow-[0_0_28px_rgba(229,9,20,0.35)] mb-7">
         <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse shadow-[0_0_10px_rgba(239,68,68,0.9)]"></span>
-        <span>Circle FTP + DhakaFlix <span class="text-red-400 mx-1">•</span> Ad-Free <span class="text-red-400 mx-1">•</span> Android &amp; Windows PC</span>
+        <span>Circle FTP + DhakaFlix <span class="text-red-400 mx-1">•</span> Ad-Free <span class="text-red-400 mx-1">•</span> Android, Windows PC &amp; Samsung TV</span>
       </div>
 
       <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.08] max-w-4xl mx-auto text-gradient">
@@ -97,7 +98,7 @@
       </h1>
 
       <p class="mt-6 text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-        No messy directory links, no ads, and no broken MKV/AC3 audio. FTP Streamer turns Circle FTP and DhakaFlix into a Netflix-grade streaming app for both your Android phone and Windows PC.
+        No messy directory links, no ads, and no broken MKV/AC3 audio. FTP Streamer turns Circle FTP and DhakaFlix into a Netflix-grade streaming app for your Android phone, Windows PC, and Samsung Tizen Smart TV.
       </p>
 
       <!-- Stats Strip -->
@@ -109,10 +110,10 @@
       </div>
 
       <!-- Download CTA Cards -->
-      <div id="download" class="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
+      <div id="download" class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5 max-w-5xl mx-auto">
         <!-- Android APK Card -->
         <a id="androidDownloadBtn" href="#" target="_blank" rel="noopener noreferrer"
-           class="glass-card rounded-3xl p-6 text-left group relative overflow-hidden">
+           class="glass-card rounded-3xl p-6 text-left group relative overflow-hidden flex flex-col">
           <div class="flex items-center justify-between">
             <div class="w-12 h-12 rounded-2xl bg-red-600/15 border border-red-500/25 text-red-400 flex items-center justify-center text-2xl">
               <i class="fa-brands fa-android"></i>
@@ -120,15 +121,15 @@
             <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-slate-200">Android APK</span>
           </div>
           <h3 class="mt-5 text-xl font-extrabold text-white group-hover:text-red-400 transition">Download for Android</h3>
-          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Jetpack Compose UI • ExoPlayer, Picture-in-Picture, Gesture Controls & Offline Downloads.</p>
-          <div class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-primary text-xs font-bold text-white">
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed flex-1">Jetpack Compose UI • ExoPlayer, Picture-in-Picture, Gesture Controls &amp; Offline Downloads.</p>
+          <div class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-primary text-xs font-bold text-white self-start">
             <i class="fa-solid fa-download"></i> Direct Download APK
           </div>
         </a>
 
         <!-- Windows PC Card -->
         <a id="windowsDownloadBtn" href="#" target="_blank" rel="noopener noreferrer"
-           class="glass-card rounded-3xl p-6 text-left group relative overflow-hidden">
+           class="glass-card rounded-3xl p-6 text-left group relative overflow-hidden flex flex-col">
           <div class="flex items-center justify-between">
             <div class="w-12 h-12 rounded-2xl bg-red-600/15 border border-red-500/25 text-red-400 flex items-center justify-center text-2xl">
               <i class="fa-brands fa-windows"></i>
@@ -136,10 +137,34 @@
             <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-slate-200">Windows 10 / 11</span>
           </div>
           <h3 class="mt-5 text-xl font-extrabold text-white group-hover:text-red-400 transition">Download for Windows PC</h3>
-          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Native Desktop App • Built-in FFmpeg MKV/AVI & Dolby AC3 Transcoder, Multi-Audio & Shortcuts.</p>
-          <div class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-primary text-xs font-bold text-white">
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed flex-1">Native Desktop App • Built-in FFmpeg MKV/AVI &amp; Dolby AC3 Transcoder, Multi-Audio &amp; Shortcuts.</p>
+          <div class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-primary text-xs font-bold text-white self-start">
             <i class="fa-solid fa-download"></i> Direct Download Setup (.exe)
           </div>
+        </a>
+
+        <!-- Samsung TV (Tizen OS) Card -->
+        <a id="tizenDownloadBtn" href="#" target="_blank" rel="noopener noreferrer"
+           class="glass-card rounded-3xl p-6 text-left group relative overflow-hidden flex flex-col">
+          <div class="flex items-center justify-between">
+            <div class="w-12 h-12 rounded-2xl bg-red-600/15 border border-red-500/25 text-red-400 flex items-center justify-center text-2xl">
+              <i class="fa-solid fa-tv"></i>
+            </div>
+            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-slate-200">Tizen OS 5.0+</span>
+          </div>
+          <h3 class="mt-5 text-xl font-extrabold text-white group-hover:text-red-400 transition">Download for Samsung TV</h3>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed flex-1">Standalone Tizen TV App • Full Remote D-Pad Control, Direct BDIX Playback &amp; Dual FTP Support.</p>
+          <div class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-primary text-xs font-bold text-white self-start">
+            <i class="fa-solid fa-download"></i> Direct Download (.wgt)
+          </div>
+        </a>
+      </div>
+
+      <div class="mt-5">
+        <a href="#tizen-install" class="inline-flex items-center gap-2 text-xs font-semibold text-slate-300 hover:text-red-400 transition">
+          <i class="fa-solid fa-circle-info text-red-400"></i>
+          <span>Installing on a Samsung Tizen Smart TV? View the step-by-step installation guide</span>
+          <i class="fa-solid fa-arrow-down text-[10px]"></i>
         </a>
       </div>
     </section>
@@ -149,10 +174,10 @@
       <div class="glass-card rounded-3xl p-5 sm:p-8">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
           <div>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-white">Built for Both Screens</h2>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">Switch between Windows PC and Android views to see what’s inside.</p>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white">Built for Every Screen</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">Switch between Windows PC, Android, and Samsung Tizen TV views to see what’s inside.</p>
           </div>
-          <div class="inline-flex p-1 rounded-2xl bg-black/50 border border-white/10 self-start">
+          <div class="inline-flex flex-wrap p-1 rounded-2xl bg-black/50 border border-white/10 self-start gap-1">
             <button type="button" onclick="switchPreview('windows')" id="tabWin"
                     class="px-4 py-2 rounded-xl text-xs font-bold bg-red-600 text-white transition">
               <i class="fa-brands fa-windows mr-1.5"></i> Windows PC
@@ -160,6 +185,10 @@
             <button type="button" onclick="switchPreview('android')" id="tabAnd"
                     class="px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition">
               <i class="fa-brands fa-android mr-1.5"></i> Android App
+            </button>
+            <button type="button" onclick="switchPreview('tizen')" id="tabTizen"
+                    class="px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition">
+              <i class="fa-solid fa-tv mr-1.5"></i> Samsung TV
             </button>
           </div>
         </div>
@@ -216,6 +245,37 @@
               <div><i class="fa-solid fa-folder block text-sm mb-1"></i>Index</div>
               <div><i class="fa-solid fa-magnifying-glass block text-sm mb-1"></i>Search</div>
               <div><i class="fa-solid fa-download block text-sm mb-1"></i>Downloads</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Samsung Tizen TV Preview Mockup -->
+        <div id="previewTizen" class="hidden mt-6 rounded-2xl bg-[#07080d] border border-white/10 overflow-hidden shadow-2xl">
+          <div class="px-5 py-3 bg-[#0c0e18] border-b border-white/10 flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2">
+              <img src="icon-512.png" alt="FTP Streamer TV" class="w-5 h-5 rounded-full" />
+              <span class="font-extrabold text-white">FTP <span class="text-red-500">Streamer</span></span>
+              <span class="hidden sm:inline text-[10px] px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300">Tizen TV</span>
+            </div>
+            <div class="hidden md:flex items-center gap-2 text-[11px] text-slate-300">
+              <span class="px-2.5 py-1 rounded-lg bg-red-600 text-white font-semibold">Home</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5">Movies</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5">TV Series</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5">Anime</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5">Dual Dubbed</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] text-slate-200"><i class="fa-solid fa-circle text-red-500 text-[8px] mr-1"></i>Both FTP</span>
+          </div>
+          <div class="p-6 sm:p-8 bg-gradient-to-r from-red-950/40 via-[#090b12] to-[#07080d]">
+            <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded bg-red-600/20 text-red-400 border border-red-500/30">Serverless Samsung Tizen TV</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-3">Big-Screen Remote Cinema Experience</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-xl">
+              Runs directly on Samsung Smart TVs (Tizen 5.0+) with zero PC required. Navigate shelves with your TV remote D-Pad, switch between Circle FTP &amp; DhakaFlix, and resume episodes right from your couch.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-3 text-xs font-bold">
+              <span class="px-4 py-2 rounded-xl btn-primary text-white"><i class="fa-solid fa-gamepad mr-1.5"></i> D-Pad Remote Control</span>
+              <span class="px-4 py-2 rounded-xl bg-white/10 text-slate-200"><i class="fa-solid fa-bolt mr-1.5"></i> Direct BDIX Streaming</span>
+              <span class="px-4 py-2 rounded-xl bg-white/10 text-slate-200"><i class="fa-solid fa-clock-rotate-left mr-1.5"></i> Continue Watching</span>
             </div>
           </div>
         </div>
@@ -326,8 +386,8 @@
 
         <div class="glass-card rounded-2xl p-6 space-y-3">
           <div class="w-11 h-11 rounded-2xl bg-red-600/15 border border-red-500/25 text-red-400 flex items-center justify-center text-lg"><i class="fa-solid fa-headphones"></i></div>
-          <h3 class="font-bold text-base text-white">MKV / AVI & AC3 Audio Fix</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Built-in FFmpeg live remux/transcoding on Windows and ExoPlayer on Android so Dolby AC3, DTS, MKV, and AVI play with full sound.</p>
+          <h3 class="font-bold text-base text-white">MKV / AVI &amp; AC3 Audio Fix</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Built-in FFmpeg live remux/transcoding on Windows, ExoPlayer on Android, and native hardware decoding on Samsung Tizen TV for smooth playback.</p>
         </div>
 
         <div class="glass-card rounded-2xl p-6 space-y-3">
@@ -372,8 +432,8 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
             <span class="w-8 h-8 rounded-xl btn-primary text-white text-xs font-extrabold flex items-center justify-center">1</span>
-            <h3 class="mt-4 font-bold text-white">Download & Install</h3>
-            <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">Grab the Android APK for your phone or the Windows Setup (.exe) for your PC from the buttons above.</p>
+            <h3 class="mt-4 font-bold text-white">Download &amp; Install</h3>
+            <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">Grab the Android APK for your phone, Windows Setup (.exe) for your PC, or the Tizen package (.wgt) for your Samsung Smart TV above.</p>
           </div>
           <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
             <span class="w-8 h-8 rounded-xl btn-primary text-white text-xs font-extrabold flex items-center justify-center">2</span>
@@ -386,6 +446,159 @@
             <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">Search any movie or series, switch audio tracks, or download directly at full BDIX local network speed.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Samsung Tizen OS TV Installation Guide (Apps2Samsung: Phone & Windows PC) -->
+    <section id="tizen-install" class="max-w-6xl mx-auto px-5 py-14">
+      <div class="glass-card rounded-3xl p-7 sm:p-10">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-7 border-b border-white/10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-red-400">Samsung Smart TV (Tizen OS 5.0+)</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">How to Install on Samsung Tizen TV</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1.5 max-w-2xl">
+              Install <code class="text-slate-200 bg-white/10 px-1.5 py-0.5 rounded">FTPStreamer.wgt</code> onto your Samsung TV directly using <strong class="text-slate-200">Apps2Samsung</strong> from either your <strong class="text-slate-200">Android phone</strong> or <strong class="text-slate-200">Windows PC</strong>—no command-line tools needed. Once installed, the TV app runs completely standalone.
+            </p>
+          </div>
+          <div class="inline-flex flex-wrap p-1 rounded-2xl bg-black/50 border border-white/10 self-start lg:self-end gap-1 flex-shrink-0">
+            <button type="button" onclick="switchTvGuide('android')" id="tvGuideTabAndroid"
+                    class="px-4 py-2 rounded-xl text-xs font-bold bg-red-600 text-white transition">
+              <i class="fa-brands fa-android mr-1.5"></i> From Android Phone
+            </button>
+            <button type="button" onclick="switchTvGuide('windows')" id="tvGuideTabWindows"
+                    class="px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition">
+              <i class="fa-brands fa-windows mr-1.5"></i> From Windows PC
+            </button>
+          </div>
+        </div>
+
+        <!-- Method A: Install from Android Phone -->
+        <div id="tvGuideAndroid" class="mt-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-red-600/10 border border-red-500/25">
+            <div class="text-xs text-slate-200">
+              <span class="font-bold text-white block sm:inline">Required Downloads on Phone:</span>
+              <span class="text-slate-300 sm:ml-1">Download both files onto your Android phone first.</span>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <a id="apps2SamsungAndroidBtn" href="#" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-primary text-xs font-bold text-white transition">
+                <i class="fa-brands fa-android"></i> Apps2Samsung (APK)
+              </a>
+              <a id="tizenGuideDownloadBtn" href="#" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/[0.08] hover:bg-white/15 border border-white/15 text-xs font-bold text-white transition">
+                <i class="fa-solid fa-tv text-red-400"></i> FTPStreamer.wgt
+              </a>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2.5">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl btn-primary text-white text-xs font-extrabold flex items-center justify-center flex-shrink-0">1</span>
+                <h3 class="font-bold text-white text-sm sm:text-base">Install Apps2Samsung on Your Phone</h3>
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Download <strong class="text-slate-200">Apps2Samsung (APK)</strong> and <code class="text-slate-200 bg-white/10 px-1.5 py-0.5 rounded">FTPStreamer.wgt</code> from the buttons above. Install Apps2Samsung on your Android phone and make sure your phone and Samsung TV are on the <strong class="text-slate-200">same Wi-Fi network</strong>.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2.5">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl btn-primary text-white text-xs font-extrabold flex items-center justify-center flex-shrink-0">2</span>
+                <h3 class="font-bold text-white text-sm sm:text-base">Find Your Phone’s Wi-Fi IP Address</h3>
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                On your Android phone, go to <strong class="text-slate-200">Settings → Wi-Fi → tap your connected Wi-Fi</strong> and note down your phone’s local <strong class="text-slate-200">IP Address</strong> (for example <code class="text-slate-200 bg-white/10 px-1.5 py-0.5 rounded">192.168.0.120</code>).
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2.5">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl btn-primary text-white text-xs font-extrabold flex items-center justify-center flex-shrink-0">3</span>
+                <h3 class="font-bold text-white text-sm sm:text-base">Enable Developer Mode on TV &amp; Reboot</h3>
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                On your Samsung TV, open <strong class="text-slate-200">Apps</strong> <em>(on Tizen 10+, open App Settings first)</em> and press <code class="text-red-300 bg-red-600/15 px-1.5 py-0.5 rounded font-bold">1 2 3 4 5</code> on the remote. Switch <strong class="text-slate-200">Developer Mode ON</strong>, enter your <strong class="text-slate-200">phone’s IP address</strong> in <strong class="text-slate-200">Host PC IP</strong>, click <strong class="text-slate-200">OK</strong>, and <strong class="text-slate-200">fully restart the TV</strong> (hold Power until the Samsung logo appears or unplug for 30s).
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2.5">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl btn-primary text-white text-xs font-extrabold flex items-center justify-center flex-shrink-0">4</span>
+                <h3 class="font-bold text-white text-sm sm:text-base">Select <code class="text-red-300">FTPStreamer.wgt</code> &amp; Install</h3>
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Open <strong class="text-slate-200">Apps2Samsung</strong> on your phone and pick your detected Samsung TV. Sign in with your <strong class="text-slate-200">Samsung Account</strong> once when prompted (Apps2Samsung signs the certificate automatically), select your downloaded <code class="text-slate-200 bg-white/10 px-1.5 py-0.5 rounded">FTPStreamer.wgt</code>, and tap <strong class="text-slate-200">Install</strong>. Open <strong class="text-slate-200">Apps</strong> on your TV to launch FTP Streamer!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Method B: Install from Windows PC -->
+        <div id="tvGuideWindows" class="hidden mt-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-red-600/10 border border-red-500/25">
+            <div class="text-xs text-slate-200">
+              <span class="font-bold text-white block sm:inline">Required Downloads on Windows PC:</span>
+              <span class="text-slate-300 sm:ml-1">Download both files onto your Windows computer first.</span>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <a id="apps2SamsungWindowsBtn" href="#" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-primary text-xs font-bold text-white transition">
+                <i class="fa-brands fa-windows"></i> Apps2Samsung (Windows .msi)
+              </a>
+              <a id="tizenGuideWinDownloadBtn" href="#" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/[0.08] hover:bg-white/15 border border-white/15 text-xs font-bold text-white transition">
+                <i class="fa-solid fa-tv text-red-400"></i> FTPStreamer.wgt
+              </a>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2.5">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl btn-primary text-white text-xs font-extrabold flex items-center justify-center flex-shrink-0">1</span>
+                <h3 class="font-bold text-white text-sm sm:text-base">Install Apps2Samsung on Windows</h3>
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Download <strong class="text-slate-200">Apps2Samsung (Windows .msi)</strong> and <code class="text-slate-200 bg-white/10 px-1.5 py-0.5 rounded">FTPStreamer.wgt</code> above. Run the <code class="text-slate-200 bg-white/10 px-1.5 py-0.5 rounded">.msi</code> installer and ensure your Windows PC and Samsung TV are connected to the <strong class="text-slate-200">same Wi-Fi or router</strong>.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2.5">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl btn-primary text-white text-xs font-extrabold flex items-center justify-center flex-shrink-0">2</span>
+                <h3 class="font-bold text-white text-sm sm:text-base">Find Your PC’s Local IPv4 Address</h3>
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                On Windows, open <strong class="text-slate-200">Settings → Network &amp; internet → Wi-Fi (or Ethernet) → Properties</strong> and note down your <strong class="text-slate-200">IPv4 address</strong> (for example <code class="text-slate-200 bg-white/10 px-1.5 py-0.5 rounded">192.168.0.105</code>).
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2.5">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl btn-primary text-white text-xs font-extrabold flex items-center justify-center flex-shrink-0">3</span>
+                <h3 class="font-bold text-white text-sm sm:text-base">Enable Developer Mode on TV &amp; Reboot</h3>
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                On your Samsung TV, open <strong class="text-slate-200">Apps</strong> <em>(on Tizen 10+, open App Settings first)</em> and press <code class="text-red-300 bg-red-600/15 px-1.5 py-0.5 rounded font-bold">1 2 3 4 5</code> on the remote. Switch <strong class="text-slate-200">Developer Mode ON</strong>, enter your <strong class="text-slate-200">PC’s IPv4 address</strong> in <strong class="text-slate-200">Host PC IP</strong>, click <strong class="text-slate-200">OK</strong>, and <strong class="text-slate-200">fully restart the TV</strong> (hold Power until the Samsung logo appears or unplug for 30s).
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2.5">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-xl btn-primary text-white text-xs font-extrabold flex items-center justify-center flex-shrink-0">4</span>
+                <h3 class="font-bold text-white text-sm sm:text-base">Choose <code class="text-red-300">FTPStreamer.wgt</code> &amp; Click Install</h3>
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Launch <strong class="text-slate-200">Apps2Samsung</strong> on your PC and select your detected Samsung TV. Sign in with your <strong class="text-slate-200">Samsung Account</strong> once when prompted (for automatic certificate signing), pick or drag-and-drop <code class="text-slate-200 bg-white/10 px-1.5 py-0.5 rounded">FTPStreamer.wgt</code>, and click <strong class="text-slate-200">Install</strong>. Open <strong class="text-slate-200">Apps</strong> on your TV to start streaming!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <p class="mt-5 text-[11px] text-amber-300/90 leading-relaxed bg-amber-500/10 border border-amber-500/20 rounded-xl px-4 py-2.5">
+          <i class="fa-solid fa-lightbulb mr-1"></i> <strong>Important:</strong> A full TV restart is required after turning on Developer Mode (a short press on Power only enters standby). After installation, use your TV remote’s D-Pad, OK, and Back keys to browse Circle FTP &amp; DhakaFlix—no phone or PC is needed anymore.
+        </p>
       </div>
     </section>
 
@@ -417,6 +630,16 @@
 
         <details class="glass-card rounded-2xl p-5 group">
           <summary class="font-bold text-sm sm:text-base text-white cursor-pointer flex items-center justify-between list-none">
+            Does the Samsung TV (Tizen OS) app need my phone or PC running?
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
+          </summary>
+          <p class="mt-3 text-xs sm:text-sm text-slate-400 leading-relaxed">
+            No. You only need an Android phone or Windows PC once with <strong class="text-slate-200">Apps2Samsung</strong> to install <code class="text-slate-200 bg-white/10 px-1.5 py-0.5 rounded">FTPStreamer.wgt</code> onto your Samsung TV (Tizen 5.0+). After installation, the TV app connects directly to Circle FTP and DhakaFlix over your local ISP Wi-Fi/LAN with full remote control support.
+          </p>
+        </details>
+
+        <details class="glass-card rounded-2xl p-5 group">
+          <summary class="font-bold text-sm sm:text-base text-white cursor-pointer flex items-center justify-between list-none">
             Does it show ads or require any account?
             <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition-transform"></i>
           </summary>
@@ -432,39 +655,67 @@
   <!-- Footer -->
   <footer class="relative z-10 border-t border-white/10 py-8 text-center text-xs text-slate-500">
     <p class="font-semibold text-slate-400">FTP Streamer • BDIX Cinema Hub</p>
-    <p class="mt-1">Available for Android & Windows PC</p>
+    <p class="mt-1">Available for Android, Windows PC &amp; Samsung Tizen TV</p>
   </footer>
 
   <script>
     // =========================================================================
-    // PASTE YOUR DIRECT DOWNLOAD LINKS HERE (Replace the two URLs below)
+    // PASTE YOUR DIRECT DOWNLOAD LINKS HERE (Replace the URLs below)
     // =========================================================================
     const ANDROID_DOWNLOAD_URL = "https://github.com/Biplop34/Publish/releases/download/Release/FTP.Streamer.apk";
-    const WINDOWS_DOWNLOAD_URL = "https://github.com/Biplop34/Publish/releases/download/Release/FTP_Streamer_Windows_Setup_v2.0.0.exe";
+    const WINDOWS_DOWNLOAD_URL = "https://github.com/Biplop34/Publish/releases/download/Release/FTP_Streamer_Windows_Setup.exe";
+    const TIZEN_DOWNLOAD_URL = "https://github.com/Biplop34/Publish/releases/download/Release/FTPStreamer.wgt";
+    const APPS2SAMSUNG_ANDROID_URL = "https://github.com/Apps2Samsung/Apps2Samsung/releases/download/v3.3.1/Apps2Samsung-v3.3.1-android.apk";
+    const APPS2SAMSUNG_WINDOWS_URL = "https://github.com/Apps2Samsung/Apps2Samsung/releases/download/v3.3.1/Apps2Samsung-v3.3.1-win-x64.msi";
 
     const androidBtn = document.getElementById("androidDownloadBtn");
     const windowsBtn = document.getElementById("windowsDownloadBtn");
+    const tizenBtn = document.getElementById("tizenDownloadBtn");
+    const tizenGuideBtn = document.getElementById("tizenGuideDownloadBtn");
+    const tizenGuideWinBtn = document.getElementById("tizenGuideWinDownloadBtn");
+    const apps2SamsungAndroidBtn = document.getElementById("apps2SamsungAndroidBtn");
+    const apps2SamsungWindowsBtn = document.getElementById("apps2SamsungWindowsBtn");
     if (androidBtn) androidBtn.href = ANDROID_DOWNLOAD_URL;
     if (windowsBtn) windowsBtn.href = WINDOWS_DOWNLOAD_URL;
+    if (tizenBtn) tizenBtn.href = TIZEN_DOWNLOAD_URL;
+    if (tizenGuideBtn) tizenGuideBtn.href = TIZEN_DOWNLOAD_URL;
+    if (tizenGuideWinBtn) tizenGuideWinBtn.href = TIZEN_DOWNLOAD_URL;
+    if (apps2SamsungAndroidBtn) apps2SamsungAndroidBtn.href = APPS2SAMSUNG_ANDROID_URL;
+    if (apps2SamsungWindowsBtn) apps2SamsungWindowsBtn.href = APPS2SAMSUNG_WINDOWS_URL;
+
+    function switchTvGuide(method) {
+      const guides = {
+        android: { box: document.getElementById("tvGuideAndroid"), tab: document.getElementById("tvGuideTabAndroid") },
+        windows: { box: document.getElementById("tvGuideWindows"), tab: document.getElementById("tvGuideTabWindows") }
+      };
+      const activeCls = "px-4 py-2 rounded-xl text-xs font-bold bg-red-600 text-white transition";
+      const idleCls = "px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition";
+
+      Object.keys(guides).forEach((key) => {
+        const entry = guides[key];
+        if (!entry.box || !entry.tab) return;
+        const isActive = key === method;
+        entry.box.classList.toggle("hidden", !isActive);
+        entry.tab.className = isActive ? activeCls : idleCls;
+      });
+    }
 
     function switchPreview(platform) {
-      const winBox = document.getElementById("previewWindows");
-      const andBox = document.getElementById("previewAndroid");
-      const tabWin = document.getElementById("tabWin");
-      const tabAnd = document.getElementById("tabAnd");
-      if (!winBox || !andBox || !tabWin || !tabAnd) return;
+      const views = {
+        windows: { box: document.getElementById("previewWindows"), tab: document.getElementById("tabWin") },
+        android: { box: document.getElementById("previewAndroid"), tab: document.getElementById("tabAnd") },
+        tizen: { box: document.getElementById("previewTizen"), tab: document.getElementById("tabTizen") }
+      };
+      const activeCls = "px-4 py-2 rounded-xl text-xs font-bold bg-red-600 text-white transition";
+      const idleCls = "px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition";
 
-      if (platform === "android") {
-        winBox.classList.add("hidden");
-        andBox.classList.remove("hidden");
-        tabAnd.className = "px-4 py-2 rounded-xl text-xs font-bold bg-red-600 text-white transition";
-        tabWin.className = "px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition";
-      } else {
-        andBox.classList.add("hidden");
-        winBox.classList.remove("hidden");
-        tabWin.className = "px-4 py-2 rounded-xl text-xs font-bold bg-red-600 text-white transition";
-        tabAnd.className = "px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition";
-      }
+      Object.keys(views).forEach((key) => {
+        const entry = views[key];
+        if (!entry.box || !entry.tab) return;
+        const isActive = key === platform;
+        entry.box.classList.toggle("hidden", !isActive);
+        entry.tab.className = isActive ? activeCls : idleCls;
+      });
     }
   </script>
 </body>
