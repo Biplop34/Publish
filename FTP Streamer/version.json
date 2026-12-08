@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "appName": "FTP Streamer",
+  "releaseRepo": "Biplop34/Publish",
+  "websiteUrl": "https://biplop34.github.io/Publish/FTP%20Streamer/",
+  "updatedAt": "2026-12-08T19:04:25Z",
+  "platforms": {
+    "android": {
+      "packageId": "com.biplop.ftpstreamer",
+      "versionCode": 2,
+      "versionName": "2.0",
+      "minSupportedVersionCode": 1,
+      "forceUpdate": false,
+      "assetName": "FTP.Streamer.apk",
+      "downloadUrl": "https://github.com/Biplop34/Publish/releases/download/Release/FTP.Streamer.apk",
+      "releaseDate": "2026-12-08",
+      "changelog": ""
+    },
+    "google_tv": {
+      "packageId": "com.biplop.ftpstreamer.tv",
+      "versionCode": 4,
+      "versionName": "2.0",
+      "minSupportedVersionCode": 1,
+      "forceUpdate": false,
+      "assetName": "FTPStreamer.GoogleTV.apk",
+      "downloadUrl": "https://github.com/Biplop34/Publish/releases/download/Release/FTPStreamer.GoogleTV.apk",
+      "releaseDate": "2026-12-08",
+      "changelog": ""
+    },
+    "windows": {
+      "packageId": "FTPStreamer.Windows",
+      "versionCode": 2,
+      "versionName": "2.0",
+      "minSupportedVersionCode": 1,
+      "forceUpdate": false,
+      "assetName": "FTP-Streamer-Windows-Setup-v2.0.exe",
+      "downloadUrl": "https://github.com/Biplop34/Publish/releases/download/v2.0/FTP-Streamer-Windows-Setup-v2.0.exe",
+      "releaseDate": "2026-12-09",
+      "changelog": ""
+    },
+    "tizen": {
+      "packageId": "ftpstream1.FTPStreamerTV",
+      "versionCode": 2,
+      "versionName": "2.0",
+      "minSupportedVersionCode": 1,
+      "forceUpdate": false,
+      "assetName": "FTP-Streamer-Tizen-v2.0.wgt",
+      "downloadUrl": "https://github.com/Biplop34/Publish/releases/download/v2.0/FTP-Streamer-Tizen-v2.0.wgt",
+      "releaseDate": "2026-12-09",
+      "changelog": "",
+      "websiteUrl": "https://biplop34.github.io/Publish/FTP%20Streamer/"
+    }
+  }
+}

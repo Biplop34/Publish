@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FTP Streamer — Ultimate BDIX Cinema Hub for Android, Windows &amp; Samsung TV</title>
+  <title>FTP Streamer — Ultimate BDIX Cinema Hub for Android, Google TV, Windows &amp; Samsung TV</title>
   <link rel="icon" href="icon-512.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
@@ -90,7 +90,7 @@
     <section class="max-w-6xl mx-auto px-5 pt-16 pb-12 text-center">
       <div class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-red-600/25 via-rose-600/20 to-red-600/25 border border-red-500/50 text-sm sm:text-base font-bold tracking-wide text-white shadow-[0_0_28px_rgba(229,9,20,0.35)] mb-7">
         <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse shadow-[0_0_10px_rgba(239,68,68,0.9)]"></span>
-        <span>Circle FTP + DhakaFlix <span class="text-red-400 mx-1">•</span> Ad-Free <span class="text-red-400 mx-1">•</span> Android, Windows PC &amp; Samsung TV</span>
+        <span>Circle FTP + DhakaFlix <span class="text-red-400 mx-1">•</span> Ad-Free <span class="text-red-400 mx-1">•</span> Android, Google TV, Windows &amp; Samsung TV</span>
       </div>
 
       <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.08] max-w-4xl mx-auto text-gradient">
@@ -98,7 +98,7 @@
       </h1>
 
       <p class="mt-6 text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-        No messy directory links, no ads, and no broken MKV/AC3 audio. FTP Streamer turns Circle FTP and DhakaFlix into a Netflix-grade streaming app for your Android phone, Windows PC, and Samsung Tizen Smart TV.
+        No messy directory links, no ads, and no broken MKV/AC3 audio. FTP Streamer turns Circle FTP and DhakaFlix into a Netflix-grade streaming app for your Android phone, Google TV, Windows PC, and Samsung Tizen Smart TV.
       </p>
 
       <!-- Stats Strip -->
@@ -109,53 +109,112 @@
         <span class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-red-500"></i> 100% Free &amp; Clean</span>
       </div>
 
+      <!-- Live Latest Release & Last Updated Banner (Auto-synced from version.json) -->
+      <div class="mt-7 inline-flex flex-wrap items-center justify-center gap-3 px-4 py-2 rounded-2xl bg-white/[0.04] border border-white/10 text-xs sm:text-sm">
+        <span class="inline-flex items-center gap-2 font-bold text-white">
+          <i class="fa-solid fa-tag text-red-400"></i>
+          <span>Latest Release:</span>
+          <span id="siteLatestVersion" class="px-2.5 py-0.5 rounded-full bg-red-600/25 border border-red-500/40 text-red-300 font-extrabold">v2.0</span>
+        </span>
+        <span class="text-white/20 hidden sm:inline">|</span>
+        <span class="inline-flex items-center gap-2 font-semibold text-slate-300">
+          <i class="fa-regular fa-clock text-red-400"></i>
+          <span>Last Updated:</span>
+          <span id="siteLastUpdated" class="text-white font-bold">Dec 8, 2026</span>
+        </span>
+      </div>
+
       <!-- Download CTA Cards -->
-      <div id="download" class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5 max-w-5xl mx-auto">
-        <!-- Android APK Card -->
+      <div id="download" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-6xl mx-auto">
+        <!-- Android Phone APK Card -->
         <a id="androidDownloadBtn" href="#" target="_blank" rel="noopener noreferrer"
            class="glass-card rounded-3xl p-6 text-left group relative overflow-hidden flex flex-col">
-          <div class="flex items-center justify-between">
-            <div class="w-12 h-12 rounded-2xl bg-red-600/15 border border-red-500/25 text-red-400 flex items-center justify-center text-2xl">
+          <div class="flex items-center justify-between gap-2">
+            <div class="w-12 h-12 rounded-2xl bg-red-600/15 border border-red-500/25 text-red-400 flex items-center justify-center text-2xl flex-shrink-0">
               <i class="fa-brands fa-android"></i>
             </div>
-            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-slate-200">Android APK</span>
+            <span id="androidVersionBadge" class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-red-600/20 border border-red-500/35 text-red-300">v2.0</span>
           </div>
-          <h3 class="mt-5 text-xl font-extrabold text-white group-hover:text-red-400 transition">Download for Android</h3>
-          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed flex-1">Jetpack Compose UI • ExoPlayer, Picture-in-Picture, Gesture Controls &amp; Offline Downloads.</p>
-          <div class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-primary text-xs font-bold text-white self-start">
-            <i class="fa-solid fa-download"></i> Direct Download APK
+          <h3 class="mt-5 text-lg font-extrabold text-white group-hover:text-red-400 transition">Android Phone</h3>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed flex-1">Jetpack Compose UI • ExoPlayer, PiP, Gesture Controls, Offline Downloads &amp; In-App Updates.</p>
+          <div class="mt-4 pt-3 border-t border-white/10 space-y-1 text-[11px] text-slate-400">
+            <div class="flex items-center justify-between gap-2">
+              <span>Updated</span>
+              <span id="androidUpdatedDate" class="font-semibold text-slate-200">Dec 8, 2026</span>
+            </div>
+            <div id="androidAssetName" class="font-mono text-[10px] text-slate-500 truncate">FTP.Streamer.apk</div>
+          </div>
+          <div class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-primary text-xs font-bold text-white self-start">
+            <i class="fa-solid fa-download"></i> Download APK
+          </div>
+        </a>
+
+        <!-- Google TV / Android TV Card -->
+        <a id="googleTvDownloadBtn" href="#" target="_blank" rel="noopener noreferrer"
+           class="glass-card rounded-3xl p-6 text-left group relative overflow-hidden flex flex-col">
+          <div class="flex items-center justify-between gap-2">
+            <div class="w-12 h-12 rounded-2xl bg-red-600/15 border border-red-500/25 text-red-400 flex items-center justify-center text-2xl flex-shrink-0">
+              <i class="fa-brands fa-google-play"></i>
+            </div>
+            <span id="googleTvVersionBadge" class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-red-600/20 border border-red-500/35 text-red-300">v2.0</span>
+          </div>
+          <h3 class="mt-5 text-lg font-extrabold text-white group-hover:text-red-400 transition">Google TV / Android TV</h3>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed flex-1">Native Leanback TV App • Smooth D-Pad Navigation, Built-in FFmpeg AC3/DTS &amp; In-App Updates.</p>
+          <div class="mt-4 pt-3 border-t border-white/10 space-y-1 text-[11px] text-slate-400">
+            <div class="flex items-center justify-between gap-2">
+              <span>Updated</span>
+              <span id="googleTvUpdatedDate" class="font-semibold text-slate-200">Dec 8, 2026</span>
+            </div>
+            <div id="googleTvAssetName" class="font-mono text-[10px] text-slate-500 truncate">FTPStreamer.GoogleTV.apk</div>
+          </div>
+          <div class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-primary text-xs font-bold text-white self-start">
+            <i class="fa-solid fa-download"></i> Download TV APK
           </div>
         </a>
 
         <!-- Windows PC Card -->
         <a id="windowsDownloadBtn" href="#" target="_blank" rel="noopener noreferrer"
            class="glass-card rounded-3xl p-6 text-left group relative overflow-hidden flex flex-col">
-          <div class="flex items-center justify-between">
-            <div class="w-12 h-12 rounded-2xl bg-red-600/15 border border-red-500/25 text-red-400 flex items-center justify-center text-2xl">
+          <div class="flex items-center justify-between gap-2">
+            <div class="w-12 h-12 rounded-2xl bg-red-600/15 border border-red-500/25 text-red-400 flex items-center justify-center text-2xl flex-shrink-0">
               <i class="fa-brands fa-windows"></i>
             </div>
-            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-slate-200">Windows 10 / 11</span>
+            <span id="windowsVersionBadge" class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-red-600/20 border border-red-500/35 text-red-300">v2.0</span>
           </div>
-          <h3 class="mt-5 text-xl font-extrabold text-white group-hover:text-red-400 transition">Download for Windows PC</h3>
-          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed flex-1">Native Desktop App • Built-in FFmpeg MKV/AVI &amp; Dolby AC3 Transcoder, Multi-Audio &amp; Shortcuts.</p>
-          <div class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-primary text-xs font-bold text-white self-start">
-            <i class="fa-solid fa-download"></i> Direct Download Setup (.exe)
+          <h3 class="mt-5 text-lg font-extrabold text-white group-hover:text-red-400 transition">Windows PC</h3>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed flex-1">Native Desktop App • Built-in FFmpeg MKV/AVI &amp; Dolby AC3 Transcoder, Multi-Audio &amp; Auto-Update.</p>
+          <div class="mt-4 pt-3 border-t border-white/10 space-y-1 text-[11px] text-slate-400">
+            <div class="flex items-center justify-between gap-2">
+              <span>Updated</span>
+              <span id="windowsUpdatedDate" class="font-semibold text-slate-200">Dec 8, 2026</span>
+            </div>
+            <div id="windowsAssetName" class="font-mono text-[10px] text-slate-500 truncate">FTP_Streamer_Windows_Setup.exe</div>
+          </div>
+          <div class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-primary text-xs font-bold text-white self-start">
+            <i class="fa-solid fa-download"></i> Download Setup (.exe)
           </div>
         </a>
 
         <!-- Samsung TV (Tizen OS) Card -->
         <a id="tizenDownloadBtn" href="#" target="_blank" rel="noopener noreferrer"
            class="glass-card rounded-3xl p-6 text-left group relative overflow-hidden flex flex-col">
-          <div class="flex items-center justify-between">
-            <div class="w-12 h-12 rounded-2xl bg-red-600/15 border border-red-500/25 text-red-400 flex items-center justify-center text-2xl">
+          <div class="flex items-center justify-between gap-2">
+            <div class="w-12 h-12 rounded-2xl bg-red-600/15 border border-red-500/25 text-red-400 flex items-center justify-center text-2xl flex-shrink-0">
               <i class="fa-solid fa-tv"></i>
             </div>
-            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-slate-200">Tizen OS 5.0+</span>
+            <span id="tizenVersionBadge" class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-red-600/20 border border-red-500/35 text-red-300">v2.0</span>
           </div>
-          <h3 class="mt-5 text-xl font-extrabold text-white group-hover:text-red-400 transition">Download for Samsung TV</h3>
-          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed flex-1">Standalone Tizen TV App • Full Remote D-Pad Control, Direct BDIX Playback &amp; Dual FTP Support.</p>
-          <div class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-primary text-xs font-bold text-white self-start">
-            <i class="fa-solid fa-download"></i> Direct Download (.wgt)
+          <h3 class="mt-5 text-lg font-extrabold text-white group-hover:text-red-400 transition">Samsung TV (Tizen)</h3>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed flex-1">Standalone Tizen 5.0+ TV App • Native AVPlay Subtitles, Full Remote D-Pad &amp; Dual FTP Support.</p>
+          <div class="mt-4 pt-3 border-t border-white/10 space-y-1 text-[11px] text-slate-400">
+            <div class="flex items-center justify-between gap-2">
+              <span>Updated</span>
+              <span id="tizenUpdatedDate" class="font-semibold text-slate-200">Dec 8, 2026</span>
+            </div>
+            <div id="tizenAssetName" class="font-mono text-[10px] text-slate-500 truncate">FTPStreamer.wgt</div>
+          </div>
+          <div class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-primary text-xs font-bold text-white self-start">
+            <i class="fa-solid fa-download"></i> Download (.wgt)
           </div>
         </a>
       </div>
@@ -655,33 +714,181 @@
   <!-- Footer -->
   <footer class="relative z-10 border-t border-white/10 py-8 text-center text-xs text-slate-500">
     <p class="font-semibold text-slate-400">FTP Streamer • BDIX Cinema Hub</p>
-    <p class="mt-1">Available for Android, Windows PC &amp; Samsung Tizen TV</p>
+    <p class="mt-1">Available for Android Phone, Google TV, Windows PC &amp; Samsung Tizen TV</p>
   </footer>
 
   <script>
     // =========================================================================
-    // PASTE YOUR DIRECT DOWNLOAD LINKS HERE (Replace the URLs below)
+    // Fallback Direct Download Links (Auto-overridden live from version.json)
     // =========================================================================
-    const ANDROID_DOWNLOAD_URL = "https://github.com/Biplop34/Publish/releases/download/Release/FTP.Streamer.apk";
-    const WINDOWS_DOWNLOAD_URL = "https://github.com/Biplop34/Publish/releases/download/Release/FTP_Streamer_Windows_Setup.exe";
-    const TIZEN_DOWNLOAD_URL = "https://github.com/Biplop34/Publish/releases/download/Release/FTPStreamer.wgt";
+    const FALLBACK_MANIFEST = {
+      updatedAt: "2026-12-08T18:10:00Z",
+      platforms: {
+        android: {
+          versionName: "2.0",
+          assetName: "FTP.Streamer.apk",
+          downloadUrl: "https://github.com/Biplop34/Publish/releases/download/Release/FTP.Streamer.apk",
+          releaseDate: "2026-12-08"
+        },
+        google_tv: {
+          versionName: "2.0",
+          assetName: "FTPStreamer.GoogleTV.apk",
+          downloadUrl: "https://github.com/Biplop34/Publish/releases/download/Release/FTPStreamer.GoogleTV.apk",
+          releaseDate: "2026-12-08"
+        },
+        windows: {
+          versionName: "2.0",
+          assetName: "FTP_Streamer_Windows_Setup.exe",
+          downloadUrl: "https://github.com/Biplop34/Publish/releases/download/Release/FTP_Streamer_Windows_Setup.exe",
+          releaseDate: "2026-12-08"
+        },
+        tizen: {
+          versionName: "2.0",
+          assetName: "FTPStreamer.wgt",
+          downloadUrl: "https://github.com/Biplop34/Publish/releases/download/Release/FTPStreamer.wgt",
+          releaseDate: "2026-12-08"
+        }
+      }
+    };
+
     const APPS2SAMSUNG_ANDROID_URL = "https://github.com/Apps2Samsung/Apps2Samsung/releases/download/v3.3.1/Apps2Samsung-v3.3.1-android.apk";
     const APPS2SAMSUNG_WINDOWS_URL = "https://github.com/Apps2Samsung/Apps2Samsung/releases/download/v3.3.1/Apps2Samsung-v3.3.1-win-x64.msi";
+    const VERSION_MANIFEST_URLS = [
+      "./version.json",
+      "https://biplop34.github.io/Publish/FTP%20Streamer/version.json",
+      "https://raw.githubusercontent.com/Biplop34/Publish/main/FTP%20Streamer/version.json"
+    ];
 
-    const androidBtn = document.getElementById("androidDownloadBtn");
-    const windowsBtn = document.getElementById("windowsDownloadBtn");
-    const tizenBtn = document.getElementById("tizenDownloadBtn");
-    const tizenGuideBtn = document.getElementById("tizenGuideDownloadBtn");
-    const tizenGuideWinBtn = document.getElementById("tizenGuideWinDownloadBtn");
     const apps2SamsungAndroidBtn = document.getElementById("apps2SamsungAndroidBtn");
     const apps2SamsungWindowsBtn = document.getElementById("apps2SamsungWindowsBtn");
-    if (androidBtn) androidBtn.href = ANDROID_DOWNLOAD_URL;
-    if (windowsBtn) windowsBtn.href = WINDOWS_DOWNLOAD_URL;
-    if (tizenBtn) tizenBtn.href = TIZEN_DOWNLOAD_URL;
-    if (tizenGuideBtn) tizenGuideBtn.href = TIZEN_DOWNLOAD_URL;
-    if (tizenGuideWinBtn) tizenGuideWinBtn.href = TIZEN_DOWNLOAD_URL;
     if (apps2SamsungAndroidBtn) apps2SamsungAndroidBtn.href = APPS2SAMSUNG_ANDROID_URL;
     if (apps2SamsungWindowsBtn) apps2SamsungWindowsBtn.href = APPS2SAMSUNG_WINDOWS_URL;
+
+    function formatReleaseDate(dateStr) {
+      if (!dateStr) return "—";
+      const raw = String(dateStr).trim();
+      const isoDateOnly = /^\d{4}-\d{2}-\d{2}$/.test(raw) ? `${raw}T00:00:00Z` : raw;
+      const d = new Date(isoDateOnly);
+      if (isNaN(d.getTime())) return raw;
+      return d.toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+        timeZone: "UTC"
+      });
+    }
+
+    function compareVersionStr(a, b) {
+      const pa = String(a || "0").split(".").map((n) => parseInt(n, 10) || 0);
+      const pb = String(b || "0").split(".").map((n) => parseInt(n, 10) || 0);
+      const len = Math.max(pa.length, pb.length);
+      for (let i = 0; i < len; i++) {
+        const va = pa[i] || 0;
+        const vb = pb[i] || 0;
+        if (va !== vb) return va > vb ? 1 : -1;
+      }
+      return 0;
+    }
+
+    function applyReleaseManifest(manifest) {
+      const platforms = (manifest && manifest.platforms) || {};
+      const mappings = [
+        {
+          key: "android",
+          btnIds: ["androidDownloadBtn"],
+          badgeId: "androidVersionBadge",
+          dateId: "androidUpdatedDate",
+          assetId: "androidAssetName"
+        },
+        {
+          key: "google_tv",
+          btnIds: ["googleTvDownloadBtn"],
+          badgeId: "googleTvVersionBadge",
+          dateId: "googleTvUpdatedDate",
+          assetId: "googleTvAssetName"
+        },
+        {
+          key: "windows",
+          btnIds: ["windowsDownloadBtn"],
+          badgeId: "windowsVersionBadge",
+          dateId: "windowsUpdatedDate",
+          assetId: "windowsAssetName"
+        },
+        {
+          key: "tizen",
+          btnIds: ["tizenDownloadBtn", "tizenGuideDownloadBtn", "tizenGuideWinDownloadBtn"],
+          badgeId: "tizenVersionBadge",
+          dateId: "tizenUpdatedDate",
+          assetId: "tizenAssetName"
+        }
+      ];
+
+      let highestVersion = "";
+      let latestDateRaw = manifest && manifest.updatedAt ? String(manifest.updatedAt) : "";
+
+      mappings.forEach((m) => {
+        const fallback = FALLBACK_MANIFEST.platforms[m.key] || {};
+        const entry = Object.assign({}, fallback, platforms[m.key] || {});
+        const ver = String(entry.versionName || "").trim();
+        const url = String(entry.downloadUrl || "").trim();
+        const asset = String(entry.assetName || "").trim() || (url ? decodeURIComponent(url.split("/").pop() || "") : "");
+        const relDate = String(entry.releaseDate || "").trim();
+
+        if (ver && (!highestVersion || compareVersionStr(ver, highestVersion) > 0)) {
+          highestVersion = ver;
+        }
+        if (relDate && (!latestDateRaw || relDate > latestDateRaw.slice(0, 10))) {
+          latestDateRaw = relDate;
+        }
+
+        m.btnIds.forEach((id) => {
+          const btn = document.getElementById(id);
+          if (btn && url) {
+            btn.href = url;
+            if (asset) btn.title = `Download ${asset}`;
+          }
+        });
+
+        const badge = document.getElementById(m.badgeId);
+        if (badge && ver) badge.textContent = `v${ver}`;
+
+        const dateEl = document.getElementById(m.dateId);
+        if (dateEl) dateEl.textContent = formatReleaseDate(relDate || manifest.updatedAt);
+
+        const assetEl = document.getElementById(m.assetId);
+        if (assetEl && asset) assetEl.textContent = asset;
+      });
+
+      const siteVerEl = document.getElementById("siteLatestVersion");
+      if (siteVerEl && highestVersion) {
+        siteVerEl.textContent = `v${highestVersion}`;
+      }
+
+      const siteDateEl = document.getElementById("siteLastUpdated");
+      if (siteDateEl) {
+        siteDateEl.textContent = formatReleaseDate(latestDateRaw || (manifest && manifest.updatedAt));
+      }
+    }
+
+    async function loadLiveReleaseManifest() {
+      applyReleaseManifest(FALLBACK_MANIFEST);
+      const ts = Date.now();
+      for (const baseUrl of VERSION_MANIFEST_URLS) {
+        try {
+          const resp = await fetch(`${baseUrl}?t=${ts}`, { cache: "no-store" });
+          if (!resp.ok) continue;
+          const data = await resp.json();
+          if (data && data.platforms) {
+            applyReleaseManifest(data);
+            return;
+          }
+        } catch (err) {
+          // Try next manifest URL silently
+        }
+      }
+    }
+
+    loadLiveReleaseManifest();
 
     function switchTvGuide(method) {
       const guides = {
