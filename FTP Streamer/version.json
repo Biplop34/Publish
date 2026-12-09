@@ -3,7 +3,7 @@
   "appName": "FTP Streamer",
   "releaseRepo": "Biplop34/Publish",
   "websiteUrl": "https://biplop34.github.io/Publish/FTP%20Streamer/",
-  "updatedAt": "2026-12-09T03:09:22Z",
+  "updatedAt": "2026-12-09T03:19:10Z",
   "platforms": {
     "android": {
       "packageId": "com.biplop.ftpstreamer",
@@ -12,7 +12,7 @@
       "minSupportedVersionCode": 1,
       "forceUpdate": false,
       "assetName": "FTP-Streamer-v2.0.apk",
-      "downloadUrl": "https://github.com/Biplop34/Publish/releases/download/v2.0-r3/FTP-Streamer-v2.0.apk",
+      "downloadUrl": "https://github.com/Biplop34/Publish/releases/download/v2.0/FTP-Streamer-v2.0.apk",
       "releaseDate": "2026-12-09",
       "changelog": ""
     },
@@ -23,7 +23,7 @@
       "minSupportedVersionCode": 1,
       "forceUpdate": false,
       "assetName": "FTP-Streamer-GoogleTV-v2.0.apk",
-      "downloadUrl": "https://github.com/Biplop34/Publish/releases/download/v2.0-r3/FTP-Streamer-GoogleTV-v2.0.apk",
+      "downloadUrl": "https://github.com/Biplop34/Publish/releases/download/v2.0/FTP-Streamer-GoogleTV-v2.0.apk",
       "releaseDate": "2026-12-09",
       "changelog": ""
     },
