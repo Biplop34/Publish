@@ -47,6 +47,10 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+    .count-up {
+      font-variant-numeric: tabular-nums;
+      display: inline-block;
+    }
   </style>
 </head>
 <body class="min-h-screen relative selection:bg-red-600 selection:text-white">
@@ -103,7 +107,7 @@
 
       <!-- Stats Strip -->
       <div class="mt-8 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-xs sm:text-sm font-semibold text-slate-300">
-        <span class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-red-500"></i> 681,027+ Total Files</span>
+        <span class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-red-500"></i> <span><span class="count-up" data-target="681027" data-suffix="+">681,027+</span> Total Files</span></span>
         <span class="flex items-center gap-2"><i class="fa-solid fa-bolt text-red-500"></i> Full ISP BDIX Speed</span>
         <span class="flex items-center gap-2"><i class="fa-solid fa-volume-high text-red-500"></i> Built-in AC3 / MKV / AVI Player</span>
         <span class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-red-500"></i> 100% Free &amp; Clean</span>
@@ -231,22 +235,26 @@
     <!-- Interactive App Preview Showcase -->
     <section id="preview" class="max-w-6xl mx-auto px-5 py-14">
       <div class="glass-card rounded-3xl p-5 sm:p-8">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
-          <div>
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-white/10">
+          <div class="min-w-0">
             <h2 class="text-xl sm:text-2xl font-extrabold text-white">Built for Every Screen</h2>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">Switch between Windows PC, Android, and Samsung Tizen TV views to see what’s inside.</p>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">Switch between Windows PC, Android Phone, Google TV, and Samsung Tizen TV views to see what’s inside.</p>
           </div>
-          <div class="inline-flex flex-wrap p-1 rounded-2xl bg-black/50 border border-white/10 self-start gap-1">
+          <div class="grid grid-cols-2 sm:inline-flex sm:flex-nowrap flex-shrink-0 p-1 rounded-2xl bg-black/50 border border-white/10 w-full sm:w-auto sm:self-start lg:self-auto gap-1">
             <button type="button" onclick="switchPreview('windows')" id="tabWin"
-                    class="px-4 py-2 rounded-xl text-xs font-bold bg-red-600 text-white transition">
+                    class="inline-flex items-center justify-center whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold bg-red-600 text-white transition">
               <i class="fa-brands fa-windows mr-1.5"></i> Windows PC
             </button>
             <button type="button" onclick="switchPreview('android')" id="tabAnd"
-                    class="px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition">
+                    class="inline-flex items-center justify-center whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition">
               <i class="fa-brands fa-android mr-1.5"></i> Android App
             </button>
+            <button type="button" onclick="switchPreview('googletv')" id="tabGoogleTv"
+                    class="inline-flex items-center justify-center whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition">
+              <i class="fa-brands fa-google-play mr-1.5"></i> Google TV
+            </button>
             <button type="button" onclick="switchPreview('tizen')" id="tabTizen"
-                    class="px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition">
+                    class="inline-flex items-center justify-center whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition">
               <i class="fa-solid fa-tv mr-1.5"></i> Samsung TV
             </button>
           </div>
@@ -308,6 +316,38 @@
           </div>
         </div>
 
+        <!-- Google TV / Android TV Preview Mockup -->
+        <div id="previewGoogleTv" class="hidden mt-6 rounded-2xl bg-[#07080d] border border-white/10 overflow-hidden shadow-2xl">
+          <div class="px-5 py-3 bg-[#0c0e18] border-b border-white/10 flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2">
+              <img src="icon-512.png" alt="FTP Streamer Google TV" class="w-5 h-5 rounded-full" />
+              <span class="font-extrabold text-white">FTP <span class="text-red-500">Streamer</span></span>
+              <span class="hidden sm:inline text-[10px] px-2 py-0.5 rounded bg-red-600/20 border border-red-500/35 text-red-300 font-semibold">Google TV / Android TV</span>
+            </div>
+            <div class="hidden md:flex items-center gap-2 text-[11px] text-slate-300">
+              <span class="px-2.5 py-1 rounded-lg bg-red-600 text-white font-semibold">Home</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5">Browse</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5">Index</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5">Search</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white/5">History</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] text-slate-200"><i class="fa-solid fa-circle text-red-500 text-[8px] mr-1"></i>Both FTP</span>
+          </div>
+          <div class="p-6 sm:p-8 bg-gradient-to-r from-red-950/45 via-[#090b12] to-[#07080d]">
+            <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded bg-red-600/20 text-red-400 border border-red-500/30">Native Jetpack Compose • Google TV &amp; Android TV</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-3">Big-Screen Leanback TV Cinema</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-xl">
+              Purpose-built for Google TV &amp; Android TV boxes with crisp D-Pad remote focus navigation, built-in ExoPlayer + FFmpeg AC3/DTS audio decoding, Watch History shelves, and one-click in-app updates.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-3 text-xs font-bold">
+              <span class="px-4 py-2 rounded-xl btn-primary text-white"><i class="fa-solid fa-gamepad mr-1.5"></i> D-Pad Remote Control</span>
+              <span class="px-4 py-2 rounded-xl bg-white/10 text-slate-200"><i class="fa-solid fa-volume-high mr-1.5"></i> Built-in FFmpeg AC3 / DTS</span>
+              <span class="px-4 py-2 rounded-xl bg-white/10 text-slate-200"><i class="fa-solid fa-clock-rotate-left mr-1.5"></i> Watch History &amp; Resume</span>
+              <span class="px-4 py-2 rounded-xl bg-white/10 text-slate-200"><i class="fa-solid fa-arrows-rotate mr-1.5"></i> In-App Auto-Update</span>
+            </div>
+          </div>
+        </div>
+
         <!-- Samsung Tizen TV Preview Mockup -->
         <div id="previewTizen" class="hidden mt-6 rounded-2xl bg-[#07080d] border border-white/10 overflow-hidden shadow-2xl">
           <div class="px-5 py-3 bg-[#0c0e18] border-b border-white/10 flex items-center justify-between text-xs">
@@ -345,8 +385,8 @@
     <section id="catalog" class="max-w-6xl mx-auto px-5 py-14">
       <div class="text-center max-w-2xl mx-auto mb-10">
         <span class="text-xs font-bold uppercase tracking-widest text-red-400">Deep-Scanned Storage Catalog</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">681,027+ Files Across Both FTPs</h2>
-        <p class="text-slate-400 text-sm mt-2">Deep-scanned across 19 Circle FTP nodes (405,841 files / 54,124 titles) &amp; 5 DhakaFlix nodes (275,186 files).</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2"><span class="count-up" data-target="681027" data-suffix="+">681,027+</span> Files Across Both FTPs</h2>
+        <p class="text-slate-400 text-sm mt-2">Deep-scanned across 19 Circle FTP nodes (<span class="count-up" data-target="405841" data-suffix="+">405,841+</span> files / <span class="count-up" data-target="54124" data-suffix="+">54,124+</span> titles) &amp; 5 DhakaFlix nodes (<span class="count-up" data-target="275186" data-suffix="+">275,186+</span> files).</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -362,23 +402,23 @@
               </div>
             </div>
             <div class="text-right">
-              <span class="text-2xl font-extrabold text-red-400">405,841</span>
+              <span class="text-2xl font-extrabold text-red-400 count-up" data-target="405841" data-suffix="+">405,841+</span>
             </div>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Anime Series</span><span class="text-base font-extrabold text-white">119,828</span></div>
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">TV Series</span><span class="text-base font-extrabold text-white">106,911</span></div>
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">PC &amp; Console Games</span><span class="text-base font-extrabold text-white">58,763</span></div>
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Hindi &amp; Indian Shows</span><span class="text-base font-extrabold text-white">41,309</span></div>
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Dubbed Series</span><span class="text-base font-extrabold text-white">30,297</span></div>
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Apps, Soft &amp; Courses</span><span class="text-base font-extrabold text-white">23,214</span></div>
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">English &amp; Foreign</span><span class="text-base font-extrabold text-white">12,249</span></div>
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">South Indian</span><span class="text-base font-extrabold text-white">3,851</span></div>
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Animation Movies</span><span class="text-base font-extrabold text-white">3,711</span></div>
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Documentary</span><span class="text-base font-extrabold text-white">3,396</span></div>
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Hindi Movies</span><span class="text-base font-extrabold text-white">1,428</span></div>
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">WWE &amp; Awards</span><span class="text-base font-extrabold text-white">884</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Anime Series</span><span class="text-base font-extrabold text-white count-up" data-target="119828" data-suffix="+">119,828+</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">TV Series</span><span class="text-base font-extrabold text-white count-up" data-target="106911" data-suffix="+">106,911+</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">PC &amp; Console Games</span><span class="text-base font-extrabold text-white count-up" data-target="58763" data-suffix="+">58,763+</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Hindi &amp; Indian Shows</span><span class="text-base font-extrabold text-white count-up" data-target="41309" data-suffix="+">41,309+</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Dubbed Series</span><span class="text-base font-extrabold text-white count-up" data-target="30297" data-suffix="+">30,297+</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Apps, Soft &amp; Courses</span><span class="text-base font-extrabold text-white count-up" data-target="23214" data-suffix="+">23,214+</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">English &amp; Foreign</span><span class="text-base font-extrabold text-white count-up" data-target="12249" data-suffix="+">12,249+</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">South Indian</span><span class="text-base font-extrabold text-white count-up" data-target="3851" data-suffix="+">3,851+</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Animation Movies</span><span class="text-base font-extrabold text-white count-up" data-target="3711" data-suffix="+">3,711+</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Documentary</span><span class="text-base font-extrabold text-white count-up" data-target="3396" data-suffix="+">3,396+</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Hindi Movies</span><span class="text-base font-extrabold text-white count-up" data-target="1428" data-suffix="+">1,428+</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">WWE &amp; Awards</span><span class="text-base font-extrabold text-white count-up" data-target="884" data-suffix="+">884+</span></div>
           </div>
         </div>
 
@@ -394,23 +434,23 @@
               </div>
             </div>
             <div class="text-right">
-              <span class="text-2xl font-extrabold text-red-400">275,186</span>
+              <span class="text-2xl font-extrabold text-red-400 count-up" data-target="275186" data-suffix="+">275,186+</span>
             </div>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">TV &amp; Web Series</span><span class="text-base font-extrabold text-white">103,670</span></div>
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Anime &amp; Anim.</span><span class="text-base font-extrabold text-white">79,727</span></div>
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">English Movies</span><span class="text-base font-extrabold text-white">39,973</span></div>
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">South Indian</span><span class="text-base font-extrabold text-white">9,240</span></div>
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Hindi Movies</span><span class="text-base font-extrabold text-white">7,743</span></div>
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Foreign Movies</span><span class="text-base font-extrabold text-white">7,110</span></div>
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Kolkata Bangla</span><span class="text-base font-extrabold text-white">1,649</span></div>
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Games (PC/Con/And)</span><span class="text-base font-extrabold text-white">10,147</span></div>
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Software</span><span class="text-base font-extrabold text-white">2,812</span></div>
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Documentary</span><span class="text-base font-extrabold text-white">6,686</span></div>
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Tutorials</span><span class="text-base font-extrabold text-white">3,892</span></div>
-            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">WWE / 3D / IMDb</span><span class="text-base font-extrabold text-white">2,537</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">TV &amp; Web Series</span><span class="text-base font-extrabold text-white count-up" data-target="103670" data-suffix="+">103,670+</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Anime &amp; Anim.</span><span class="text-base font-extrabold text-white count-up" data-target="79727" data-suffix="+">79,727+</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">English Movies</span><span class="text-base font-extrabold text-white count-up" data-target="39973" data-suffix="+">39,973+</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">South Indian</span><span class="text-base font-extrabold text-white count-up" data-target="9240" data-suffix="+">9,240+</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Hindi Movies</span><span class="text-base font-extrabold text-white count-up" data-target="7743" data-suffix="+">7,743+</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Foreign Movies</span><span class="text-base font-extrabold text-white count-up" data-target="7110" data-suffix="+">7,110+</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Kolkata Bangla</span><span class="text-base font-extrabold text-white count-up" data-target="1649" data-suffix="+">1,649+</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Games (PC/Con/And)</span><span class="text-base font-extrabold text-white count-up" data-target="10147" data-suffix="+">10,147+</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Software</span><span class="text-base font-extrabold text-white count-up" data-target="2812" data-suffix="+">2,812+</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Documentary</span><span class="text-base font-extrabold text-white count-up" data-target="6686" data-suffix="+">6,686+</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">Tutorials</span><span class="text-base font-extrabold text-white count-up" data-target="3892" data-suffix="+">3,892+</span></div>
+            <div class="p-3 rounded-xl bg-white/[0.03] border border-white/10"><span class="text-slate-400 block">WWE / 3D / IMDb</span><span class="text-base font-extrabold text-white count-up" data-target="2537" data-suffix="+">2,537+</span></div>
           </div>
         </div>
       </div>
@@ -492,7 +532,7 @@
           <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
             <span class="w-8 h-8 rounded-xl btn-primary text-white text-xs font-extrabold flex items-center justify-center">1</span>
             <h3 class="mt-4 font-bold text-white">Download &amp; Install</h3>
-            <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">Grab the Android APK for your phone, Windows Setup (.exe) for your PC, or the Tizen package (.wgt) for your Samsung Smart TV above.</p>
+            <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">Grab the Android APK for your phone, Google TV APK for Android TV, Windows Setup (.exe) for your PC, or the Tizen package (.wgt) for your Samsung Smart TV above.</p>
           </div>
           <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
             <span class="w-8 h-8 rounded-xl btn-primary text-white text-xs font-extrabold flex items-center justify-center">2</span>
@@ -895,8 +935,8 @@
         android: { box: document.getElementById("tvGuideAndroid"), tab: document.getElementById("tvGuideTabAndroid") },
         windows: { box: document.getElementById("tvGuideWindows"), tab: document.getElementById("tvGuideTabWindows") }
       };
-      const activeCls = "px-4 py-2 rounded-xl text-xs font-bold bg-red-600 text-white transition";
-      const idleCls = "px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition";
+      const activeCls = "inline-flex items-center justify-center whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold bg-red-600 text-white transition";
+      const idleCls = "inline-flex items-center justify-center whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition";
 
       Object.keys(guides).forEach((key) => {
         const entry = guides[key];
@@ -911,10 +951,11 @@
       const views = {
         windows: { box: document.getElementById("previewWindows"), tab: document.getElementById("tabWin") },
         android: { box: document.getElementById("previewAndroid"), tab: document.getElementById("tabAnd") },
+        googletv: { box: document.getElementById("previewGoogleTv"), tab: document.getElementById("tabGoogleTv") },
         tizen: { box: document.getElementById("previewTizen"), tab: document.getElementById("tabTizen") }
       };
-      const activeCls = "px-4 py-2 rounded-xl text-xs font-bold bg-red-600 text-white transition";
-      const idleCls = "px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition";
+      const activeCls = "inline-flex items-center justify-center whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold bg-red-600 text-white transition";
+      const idleCls = "inline-flex items-center justify-center whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition";
 
       Object.keys(views).forEach((key) => {
         const entry = views[key];
@@ -924,6 +965,80 @@
         entry.tab.className = isActive ? activeCls : idleCls;
       });
     }
+
+    function initCountUpAnimations() {
+      const counters = Array.from(document.querySelectorAll(".count-up[data-target]"));
+      if (!counters.length) return;
+
+      const prefersReducedMotion =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const formatCount = (value, suffix) => `${Math.round(value).toLocaleString("en-US")}${suffix}`;
+
+      const animateCounter = (el) => {
+        if (el.dataset.counted === "1") return;
+        el.dataset.counted = "1";
+
+        const target = parseInt(el.dataset.target || "0", 10);
+        const suffix = el.dataset.suffix || "";
+        if (!Number.isFinite(target) || target <= 0 || prefersReducedMotion) {
+          el.textContent = formatCount(Math.max(0, target || 0), suffix);
+          return;
+        }
+
+        // Smooth duration scaled subtly by number size so small & large counters feel crisp
+        const duration = target >= 100000 ? 1850 : target >= 10000 ? 1550 : 1250;
+        const startTime = performance.now();
+
+        const step = (now) => {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          // Quartic ease-out: quick initial roll, smooth landing on exact target
+          const eased = 1 - Math.pow(1 - progress, 4);
+          const current = progress >= 1 ? target : Math.floor(target * eased);
+          el.textContent = formatCount(current, suffix);
+
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            el.textContent = formatCount(target, suffix);
+          }
+        };
+
+        el.textContent = formatCount(0, suffix);
+        requestAnimationFrame(step);
+      };
+
+      if (prefersReducedMotion || typeof IntersectionObserver !== "function") {
+        counters.forEach((el) => {
+          const target = parseInt(el.dataset.target || "0", 10) || 0;
+          el.textContent = formatCount(target, el.dataset.suffix || "");
+        });
+        return;
+      }
+
+      // Reset to 0+ before scroll reveal so numbers cleanly roll up upon entering viewport
+      counters.forEach((el) => {
+        el.textContent = formatCount(0, el.dataset.suffix || "");
+      });
+
+      const observer = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.05 }
+      );
+
+      counters.forEach((el) => observer.observe(el));
+    }
+
+    initCountUpAnimations();
   </script>
 </body>
 </html>
